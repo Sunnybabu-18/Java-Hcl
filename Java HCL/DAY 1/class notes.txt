@@ -1,0 +1,81 @@
+# **Java Functional Programming – Written Notes**    16-11-26
+
+## **1. Employee Attendance Management**
+
+**Scenario:** A company wants to identify employees who are present and generate attendance reports.
+
+**Requirements:**
+
+- Create a list of employee attendance percentages: 95, 45, 80, 30, 100.
+- Use Predicate to check whether attendance is 75% or above.
+- Use Consumer to print eligible attendance percentages.
+- Use forEach() to process the list.
+
+**Concepts:** List, Generics, Predicate, Consumer, Lambda, forEach.
+
+## **2. Traditional Programming vs Functional Programming**
+
+**Traditional Programming**
+
+- Focuses on writing step-by-step instructions.
+- Uses loops, conditions and methods to perform operations.
+- The programmer explicitly controls the iteration.
+- Often requires more code for certain operations.
+
+**Functional Programming**
+
+- Focuses on defining what operation should be performed.
+- Uses functions and Lambda expressions.
+- Supports functional interfaces such as Predicate, Function, Consumer and Supplier.
+- Reduces boilerplate code and makes collection processing concise.
+
+## **3. What is a Functional Interface?**
+
+- A Functional Interface is an interface that contains exactly one abstract method.
+- It represents a single operation or behaviour.
+- It can be implemented using Lambda Expressions.
+- Java introduced functional programming support in Java 8.
+- The @FunctionalInterface annotation helps verify the interface rules.
+
+## **4. Consumer Interface**
+
+- Consumer accepts one input value.
+- It performs an operation on the received value.
+- It does not return any result.
+- Its abstract method is accept().
+- It is useful for displaying and processing information.
+
+**Supplier Interface**
+
+- Supplier does not accept any input.
+- It provides or returns a value when requested.
+- Its abstract method is get().
+- It is useful for generating or supplying values.
+- It provides data whenever the application needs it.
+
+## **5. Predicate Interface**
+
+- Predicate accepts an input and checks a condition.
+- It always returns a boolean value.
+- Its abstract method is test().
+- It is useful for validations and decision-making.
+- It helps determine whether a particular condition is satisfied.
+
+## **6. What is a Lambda Expression?**
+
+- A Lambda Expression is a shorter way to implement a Functional Interface.
+- It was introduced in Java 8.
+- It reduces unnecessary code.
+- It eliminates much of the Anonymous Inner Class syntax.
+- It supports Functional Programming in Java.
+- It allows behaviour to be passed as an argument.
+
+**Syntax:**
+
+`(parameters) -> expression`
+
+**A Lambda Expression contains three main parts:**
+
+- Parameters – Inputs received by the expression.
+- Arrow Operator (->) – Separates parameters from the implementation.
+- Body – Contains the operation to be executed.
