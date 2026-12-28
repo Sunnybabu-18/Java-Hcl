@@ -1,6 +1,7 @@
 package com.hcl.spring_demo.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 
 @Entity
@@ -11,8 +12,15 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String name;
+
+  @NotBlank(message = "product name is required..")
+  private String name;
+
+  @NotNull(message = "quantity is required..")
     private Integer qty;
+
+  @NotNull(message = "price is reqr.........")
+  @DecimalMin(value ="0.0", message = "price cannot be negative")
     private Double price;
 
     public Product() {
