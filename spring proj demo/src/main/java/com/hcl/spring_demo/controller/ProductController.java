@@ -3,9 +3,15 @@ package com.hcl.spring_demo.controller;
 
 import com.hcl.spring_demo.model.Product;
 import com.hcl.spring_demo.repository.ProductRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 //dependency is obkect another class need
 @RestController
@@ -19,11 +25,22 @@ public class ProductController {
     }
 
     @PostMapping
+public ResponseEntity<?> save(@Valid @RequestBody Product product, BindingResult result){
 
-    public Product save(@RequestBody Product product) {
+        if(result.hasErrors()){
+            Map<String, String> errors = new HashMap<>();
+            result.getFieldErrors().forEach(error->{
+                errors.put(error.getField(), error.getDefaultMessage());
+            });
 
-         return productRepository.save(product);
+            return ResponseEntity.badRequest().body(errors);
+        }
+
+        Product savedProduct = productRepository.save(product);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
+
 
     //getall the data
     @GetMapping
