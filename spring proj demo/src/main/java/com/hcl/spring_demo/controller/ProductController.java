@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
+import com.hcl.spring_demo.exception.ProductNotFoundException;
 
 import java.util.List;
 import java.util.HashMap;
@@ -25,7 +26,7 @@ public class ProductController {
     }
 
     @PostMapping
-public ResponseEntity<?> save(@Valid @RequestBody Product product, BindingResult result){
+    public ResponseEntity<?> save(@Valid @RequestBody Product product, BindingResult result){
 
         if(result.hasErrors()){
             Map<String, String> errors = new HashMap<>();
@@ -51,7 +52,9 @@ public ResponseEntity<?> save(@Valid @RequestBody Product product, BindingResult
     //get by id
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Integer id) {
-        return productRepository.findById(id).orElse(null);
+        return productRepository.findById(id).orElseThrow(()->
+                new ProductNotFoundException("Product not found with id " + id)
+                );
     }
 
     //update
@@ -71,11 +74,11 @@ public ResponseEntity<?> save(@Valid @RequestBody Product product, BindingResult
 
     @DeleteMapping("/{id}")
     public String deleteProductById(@PathVariable Integer id) {
-        Product existingProduct = productRepository.findById(id).orElse(null);
+        Product existingProduct = productRepository.findById(id).orElseThrow(()->
+                new ProductNotFoundException("Product not found with id " + id)
+        );
 
-        if(existingProduct == null) {
-            return "product not found";
-        }
+
         productRepository.delete(existingProduct);
         return "product deleted";
 
