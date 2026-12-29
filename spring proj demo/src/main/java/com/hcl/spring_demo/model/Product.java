@@ -13,14 +13,14 @@ public class Product {
     private Integer id;
 
 
-  @NotBlank(message = "product name is required..")
-  private String name;
+    @NotBlank(message = "product name is required..")
+    private String name;
 
-  @NotNull(message = "quantity is required..")
+    @NotNull(message = "quantity is required..")
     private Integer qty;
 
-  @NotNull(message = "price is reqr.........")
-  @DecimalMin(value ="0.0", message = "price cannot be negative")
+    @NotNull(message = "price is reqr.........")
+    @DecimalMin(value ="0.0", message = "price cannot be negative")
     private Double price;
 
     public Product() {
