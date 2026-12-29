@@ -3,6 +3,9 @@ package com.hcl.spring_demo.controller;
 
 import com.hcl.spring_demo.model.Product;
 import com.hcl.spring_demo.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -84,6 +87,25 @@ public class ProductController {
 
     }
 
+    //search by name
+    @GetMapping("/search")
+    public  List<Product> searchProductByName(String name){
+        return productRepository.findByName(name);
+    }
+
+    //search by filter
+    @GetMapping("/search/contains")
+    public List<Product> findAllByNameContainingIgnoreCase(@RequestParam String name){
+        return productRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    //pagination
+    @GetMapping("/pagination")
+        public Page<Product> getProducts(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "3") int size) {
+
+      Pageable pageable = PageRequest.of(page, size);
+        return productRepository.findAll(pageable);
+    }
 
 
 }
